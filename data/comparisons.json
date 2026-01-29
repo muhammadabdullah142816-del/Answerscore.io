@@ -1,0 +1,74 @@
+{
+    "profound": {
+        "name": "Profound.ai",
+        "narrative": "The Legacy Enterprise Choice",
+        "shortcomings": "High cost, slow update cycles, lack of real-time hallucination monitoring.",
+        "features": [
+            {
+                "name": "AI Visibility Tracking",
+                "us": true,
+                "them": true
+            },
+            {
+                "name": "Real-time Hallucination Alerts",
+                "us": true,
+                "them": false
+            },
+            {
+                "name": "Programmatic GEO Roadmap",
+                "us": true,
+                "them": false
+            },
+            {
+                "name": "Entity Seeding Tools",
+                "us": true,
+                "them": false
+            },
+            {
+                "name": "Enterprise Support",
+                "us": true,
+                "them": true
+            }
+        ],
+        "pricing": {
+            "us": "Free/Pro/Ent",
+            "them": "$5,000+/mo"
+        }
+    },
+    "otterly": {
+        "name": "Otterly AI",
+        "narrative": "Beginner-Friendly Automation",
+        "shortcomings": "Basic reporting only, no technical schema generation, shallow retrieval analysis.",
+        "features": [
+            {
+                "name": "AI Visibility Tracking",
+                "us": true,
+                "them": true
+            },
+            {
+                "name": "Automated Content Support",
+                "us": true,
+                "them": true
+            },
+            {
+                "name": "Vulnerability Scanning",
+                "us": true,
+                "them": false
+            },
+            {
+                "name": "llms.txt Generator",
+                "us": true,
+                "them": false
+            },
+            {
+                "name": "Technical Breadth",
+                "us": "Full-Stack",
+                "them": "Surface-Level"
+            }
+        ],
+        "pricing": {
+            "us": "Start Free",
+            "them": "$99/mo"
+        }
+    }
+}

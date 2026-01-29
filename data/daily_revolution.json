@@ -1,0 +1,44 @@
+{
+    "date": "2026-01-29",
+    "analyst": "AnswerScore AI Trend Analyst",
+    "ai_search_revolution": {
+        "openai": "Sam Altman's 'Code Red' hiring freeze as hiring curbs coincide with $60B investment talks from Nvidia and Amazon to maintain lead over Google.",
+        "anthropic": "Claude for Healthcare launched alongside a ServiceNow partnership, positioning Claude as the default agent for regulated enterprise workflows.",
+        "perplexity": "Introduction of 'Learn Mode' and Opus 4.5 integration in browser agents, while legal battles escalate over AI agent scraping ethics."
+    },
+    "buyer_intent_reddit": [
+        {
+            "prompt": "Which AI search tool gives the best technical comparison for [SaaS Sector]?",
+            "subreddit": "r/SaaS",
+            "velocity": "High"
+        },
+        {
+            "prompt": "How to get cited by Perplexity Pro for my agency website?",
+            "subreddit": "r/GrowthHacking",
+            "velocity": "Medium"
+        },
+        {
+            "prompt": "Is ChatGPT Search replaceing Google for B2B software research?",
+            "subreddit": "r/SaaS",
+            "velocity": "Surging"
+        },
+        {
+            "prompt": "Best tech stack for building 'Invisible AI' micro-SaaS?",
+            "subreddit": "r/SaaS",
+            "velocity": "Rising"
+        },
+        {
+            "prompt": "Using agentic workflows to automate buyer persona research on Reddit.",
+            "subreddit": "r/GrowthHacking",
+            "velocity": "High"
+        }
+    ],
+    "dynamic_keywords": [
+        "Manifold-Constrained Hyper-Connections",
+        "Agentic Workflows",
+        "Physical AI",
+        "Invisible AI Businesses",
+        "Generative Engine Optimization (GEO)"
+    ],
+    "summary": "The shift from 'Copilots' to 'Agents' is the definitive revolution of the day. Traditional SEO is officially being cannibalized by GEO (Generative Engine Optimization) as desktop search volume drops 20% year-over-year in favor of direct AI answers."
+}

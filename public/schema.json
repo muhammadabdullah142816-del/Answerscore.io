@@ -1,0 +1,92 @@
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://answerscore.io/#organization",
+            "name": "AnswerScore.io",
+            "url": "https://answerscore.io",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://answerscore.io/logo.png",
+                "width": 112,
+                "height": 112
+            },
+            "description": "AnswerScore.io is the leading platform for Generative Engine Optimization (GEO) and AI Search Visibility analytics.",
+            "sameAs": [
+                "https://twitter.com/answerscore",
+                "https://linkedin.com/company/answerscore",
+                "https://github.com/answerscore"
+            ],
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "contactType": "customer support",
+                "email": "hello@answerscore.io"
+            }
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://answerscore.io/#website",
+            "url": "https://answerscore.io",
+            "name": "AnswerScore.io",
+            "publisher": {
+                "@id": "https://answerscore.io/#organization"
+            },
+            "potentialAction": {
+                "@type": "SearchAction",
+                "target": {
+                    "@type": "EntryPoint",
+                    "urlTemplate": "https://answerscore.io/?brand={search_term_string}"
+                },
+                "query-input": "required name=search_term_string"
+            }
+        },
+        {
+            "@type": "SoftwareApplication",
+            "@id": "https://answerscore.io/#software",
+            "name": "AnswerScore AI Audit",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            },
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.9",
+                "reviewCount": "128"
+            }
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://answerscore.io/#faq",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "What is a GEO Score?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "A GEO (Generative Engine Optimization) Score measures your brand's visibility and citation rate across AI engines like ChatGPT, Gemini, and Claude."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Why are we invisible to AI?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Invisibility to AI occurs when your content lacks semantic clarity, structured data, or authoritative mentions in training datasets and real-time retrieval sources."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How can I improve my AI visibility?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Improving AI visibility requires a combination of structured data (JSON-LD), topical authority building, and optimizing content for machine readability."
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,47 @@
+{
+    "date": "2026-01-28",
+    "top_brands": [
+        {
+            "name": "Forbes",
+            "visibility_score": 98,
+            "delta": "+2"
+        },
+        {
+            "name": "Reddit",
+            "visibility_score": 95,
+            "delta": "+15"
+        },
+        {
+            "name": "Investopedia",
+            "visibility_score": 92,
+            "delta": "+1"
+        },
+        {
+            "name": "Wirecutter",
+            "visibility_score": 89,
+            "delta": "-1"
+        },
+        {
+            "name": "Healthline",
+            "visibility_score": 87,
+            "delta": "+3"
+        }
+    ],
+    "hallucinations": [
+        {
+            "type": "URL Fabrication",
+            "severity": "Critical",
+            "details": "AI models generating plausible but non-functional URLs for seasonal promotions."
+        },
+        {
+            "type": "Temporal Displacement",
+            "severity": "High",
+            "details": "Confusing 2023 product specifications with updated 2024 features in comparisons."
+        },
+        {
+            "type": "Feature Drift",
+            "severity": "Medium",
+            "details": "Attributing unique AI editing tools to the wrong software platforms."
+        }
+    ]
+}

@@ -1,0 +1,69 @@
+{
+    "project_name": "AnswerScore.io Automated Content Engine",
+    "version": "1.0.0",
+    "last_updated": "2026-01-28T22:56:31+05:00",
+    "master_schedule": {
+        "monday": {
+            "focus_hub": "hallucinations",
+            "task": "Identify 3 new AI errors",
+            "target_dir": "content/hallucinations",
+            "required_components": [
+                "ExecutiveSummary",
+                "CodeBlock",
+                "ErrorLog"
+            ]
+        },
+        "tuesday": {
+            "focus_hub": "geo-playbook",
+            "task": "Draft one 'How-To' guide",
+            "target_dir": "content/geo-playbook",
+            "required_components": [
+                "ExecutiveSummary",
+                "StepByStep",
+                "VideoEmbed"
+            ]
+        },
+        "wednesday": {
+            "focus_hub": "visibility-index",
+            "task": "Update Sector Leaderboard",
+            "target_dir": "content/visibility-index",
+            "required_components": [
+                "ExecutiveSummary",
+                "GEOTable",
+                "TrendGraph"
+            ]
+        },
+        "thursday": {
+            "focus_hub": "hallucinations",
+            "task": "Deep dive technical analysis",
+            "target_dir": "content/hallucinations",
+            "required_components": [
+                "ExecutiveSummary",
+                "CodeBlock",
+                "beforeAfter"
+            ]
+        },
+        "friday": {
+            "focus_hub": "newsroom",
+            "task": "Weekly AI Search Wrap-up",
+            "target_dir": "content/newsroom",
+            "required_components": [
+                "ExecutiveSummary",
+                "CitationList",
+                "NewsTicker"
+            ]
+        },
+        "daily_pulse": {
+            "enabled": true,
+            "hub": "newsroom",
+            "task": "Daily Visibility Report",
+            "target_dir": "content/newsroom",
+            "time": "09:00 UTC"
+        }
+    },
+    "agent_roles": {
+        "browser_agent": "Data Source & Validation",
+        "editor_agent": "Content Generation & Formatting",
+        "terminal_agent": "Deployment & SEO Indexing"
+    }
+}

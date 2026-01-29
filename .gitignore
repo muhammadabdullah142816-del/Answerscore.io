@@ -25,3 +25,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# audit reports
+seo_report*.txt
+build_report*.txt
+build_log.txt
+build_error*.txt
+checklist_output.txt
+.venv
+backend/__pycache__/

@@ -1,0 +1,29 @@
+﻿
+============================================================
+  SEO CHECKER - Search Engine Optimization Audit
+============================================================
+Project: C:\Users\msher\Music\v0-answer-score-landing-page-main
+Time: 2026-01-29 21:53:29
+------------------------------------------------------------
+Found 17 page files to analyze
+
+============================================================
+SEO ANALYSIS RESULTS
+============================================================
+
+Issue Summary:
+  [1] Missing Open Graph tags
+  [1] Multiple H1 tags (2)
+
+Affected files (2):
+  - C:\Users\msher\Music\v0-answer-score-landing-page-main\app\blog\page.tsx
+  - C:\Users\msher\Music\v0-answer-score-landing-page-main\app\compare\[slug]\page.tsx
+
+{
+  "script": "seo_checker",
+  "project": "C:\\Users\\msher\\Music\\v0-answer-score-landing-page-main",
+  "files_checked": 17,
+  "files_with_issues": 2,
+  "issues_found": 2,
+  "passed": false
+}

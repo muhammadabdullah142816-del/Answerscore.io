@@ -1,0 +1,12 @@
+{
+    "version": 2,
+    "rewrites": [
+        {
+            "source": "/api/v1/audit",
+            "destination": "/api/index.py"
+        }
+    ],
+    "env": {
+        "PYTHONPATH": "."
+    }
+}

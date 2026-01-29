@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pydantic
+openai
+httpx
+beautifulsoup4
+python-dotenv
+pytest

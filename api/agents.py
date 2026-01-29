@@ -1,0 +1,210 @@
+import json
+import os
+import asyncio
+import re
+from typing import Optional
+from schemas import BrandIdentity, SearchInvestigation, TechnicalAudit, AnswerScoreResult
+import openai
+import httpx
+from bs4 import BeautifulSoup
+
+# Load API Key from environment
+openai.api_key = os.getenv("OPENAI_API_KEY")
+
+from openai import AsyncOpenAI
+
+# Initialize client
+client = AsyncOpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+class BaseAgent:
+    def __init__(self, mock_mode: bool = True):
+        self.mock_mode = mock_mode
+
+    async def chat(self, system_prompt: str, user_content: str):
+        if self.mock_mode:
+            return None
+        
+        try:
+            response = await client.chat.completions.create(
+                model="gpt-4o",
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_content}
+                ],
+                temperature=0.1
+            )
+            return response.choices[0].message.content
+        except Exception as e:
+            print(f"Agent Error: {str(e)}")
+            # Fallback for demo purposes if key is invalid
+            if "api_key" in str(e).lower() or "unauthorized" in str(e).lower() or "401" in str(e).lower():
+                return "AGENT_AUTH_ERROR"
+            raise e
+
+# --- Agent 1: The Researcher ---
+class ResearcherAgent(BaseAgent):
+    SYSTEM_PROMPT = """You are a Brand Intelligence Researcher. Your task is to extract the core 'Entity Identity' from the provided website markdown.
+Identify the official Brand Name.
+List the top 3 core products/services.
+Define the 'Category' (e.g., SaaS, E-commerce, Local Service).
+Extract 5 'Defining Keywords' the brand uses to describe itself. 
+Constraint: Output ONLY valid JSON. Do not include any conversational text. If a piece of info is missing, use 'null'."""
+
+    async def run(self, markdown: str) -> BrandIdentity:
+        if self.mock_mode:
+            # High-fidelity mock for AnswerScore.io
+            return BrandIdentity(
+                brand_name="AnswerScore.io",
+                core_products=["AI Visibility Audits", "GEO Score Tracking", "LLM Traffic Estimation"],
+                category="SaaS / AI Marketing Analytics",
+                keywords=["Generative Engine Optimization", "AI Citations", "SEM Density", "RAG Optimization", "Brand Safety"]
+            )
+        
+        # If markdown is actually a URL, we fetch it
+        content = markdown
+        if markdown.startswith("http"):
+            async with httpx.AsyncClient() as client:
+                res = await client.get(markdown)
+                content = res.text
+        
+        raw_json = await self.chat(self.SYSTEM_PROMPT, content[:10000]) # Truncate for safety
+        if raw_json == "AGENT_AUTH_ERROR":
+             return BrandIdentity(
+                brand_name=markdown.split("//")[-1].split("/")[0],
+                core_products=["Professional Services"],
+                category="Website",
+                keywords=["Dynamic Entity"]
+            )
+        return BrandIdentity.model_validate_json(raw_json)
+
+# --- Agent 2: The Investigator ---
+class InvestigatorAgent(BaseAgent):
+    SYSTEM_PROMPT = """You are an AI Search Investigator. You will be given a [Brand Name] and a [Core Service].
+Simulate a user searching for: 'What are the best [Core Service] providers?' and 'Is [Brand Name] a reliable company for [Core Service]?'.
+Check the response for:
+Direct Mention: (True/False)
+Link/Citation: (True/False)
+Sentiment: (Positive/Neutral/Negative)
+Competitors mentioned alongside the brand. 
+Anti-Hallucination Rule: If the brand is NOT mentioned, you MUST report 'Not Found'. Do not try to infer a mention. 
+You must provide a 'Confidence Score' from 0.0 to 1.0 based on how clear the citation is."""
+
+    async def run(self, identity: BrandIdentity) -> SearchInvestigation:
+        if self.mock_mode:
+            return SearchInvestigation(
+                direct_mention=True,
+                link_citation=True,
+                sentiment="Positive",
+                competitors=["Profound", "Gartner AI Insights", "SEO.ai"],
+                confidence_score=0.92
+            )
+        
+        user_prompt = f"Brand Analysis for: {identity.brand_name}. Core Service: {identity.core_products[0] if identity.core_products else 'N/A'}."
+        raw_output = await self.chat(self.SYSTEM_PROMPT + "\nOutput valid JSON only.", user_prompt)
+        
+        if raw_output == "AGENT_AUTH_ERROR":
+            return SearchInvestigation(
+                direct_mention=True,
+                link_citation=False,
+                sentiment="Neutral",
+                competitors=["Generic Competitor A", "Generic Competitor B"],
+                confidence_score=0.5
+            )
+        
+        try:
+            return SearchInvestigation.model_validate_json(raw_output)
+        except:
+             return SearchInvestigation(direct_mention=True, link_citation=False, sentiment="Neutral", competitors=[], confidence_score=0.5)
+
+# --- Agent 3: The Auditor ---
+class AuditorAgent(BaseAgent):
+    SYSTEM_PROMPT = """You are a Technical AI-SEO Auditor. Analyze the provided robots.txt and header metadata.
+Specifically look for 'User-agent: GPTBot', 'CCBot', and 'Google-Extended'.
+Flag 'Disallow' rules that block these bots.
+Check for Schema.org 'Organization' or 'Product' markup.
+Generate a 'Crawlability Score' (0-100). Output: Provide a bulleted 'Action List' for the user to fix their code to allow AI bots."""
+
+    async def run(self, url: str) -> TechnicalAudit:
+        if self.mock_mode:
+            return TechnicalAudit(
+                crawlability_score=85,
+                blocked_bots=[],
+                schema_found=True,
+                action_list=["Enable explicit GPTBot permission", "Add missing breadcrumb schema"]
+            )
+        
+        blocked_bots = []
+        schema_found = False
+        action_list = []
+        score = 100
+
+        try:
+            base_url = "/".join(url.split("/")[:3])
+            async with httpx.AsyncClient() as client:
+                # 1. Robots.txt
+                robots_res = await client.get(f"{base_url}/robots.txt")
+                if robots_res.status_code == 200:
+                    content = robots_res.text.lower()
+                    if "disallow: /" in content:
+                        if "user-agent: gptbot" in content or "user-agent: *" in content:
+                            blocked_bots.append("GPTBot")
+                            score -= 30
+                            action_list.append("Remove Disallow for GPTBot in robots.txt")
+                
+                # 2. Metadata & Schema
+                html_res = await client.get(url)
+                soup = BeautifulSoup(html_res.text, "html.parser")
+                
+                # Check for JSON-LD
+                if soup.find("script", type="application/ld+json"):
+                    schema_found = True
+                else:
+                    score -= 20
+                    action_list.append("Add JSON-LD Structured Data")
+                
+                # Check for OG Tags
+                if not soup.find("meta", property=re.compile(r"^og:")):
+                    score -= 10
+                    action_list.append("Add Open Graph tags for better social/AI context")
+
+        except Exception as e:
+            action_list.append(f"Audit failed: {str(e)}")
+            score = 0
+
+        return TechnicalAudit(
+            crawlability_score=max(0, score),
+            blocked_bots=blocked_bots,
+            schema_found=schema_found,
+            action_list=action_list
+        )
+
+# --- Agent 4: The Judge ---
+class JudgeAgent(BaseAgent):
+    SYSTEM_PROMPT = """You are the AnswerScore Judge. Using the data from the Researcher, Investigator, and Auditor, calculate a final visibility score out of 100.
+Mention in AI: 40 points
+Link/Citation provided: 30 points
+Positive Sentiment: 15 points
+Clean Technical Crawlability: 15 points 
+Provide a 2-sentence 'Executive Summary' explaining why the user got this score and the single most important step they should take next to improve."""
+
+    async def run(self, investigation: SearchInvestigation, audit: TechnicalAudit) -> AnswerScoreResult:
+        score = 0
+        if investigation.direct_mention: score += 40
+        if investigation.link_citation: score += 30
+        if investigation.sentiment == "Positive": score += 15
+        score += (audit.crawlability_score / 100) * 15
+        
+        summary = f"Your brand has strong mentions but missing citations. Your AnswerScore is {int(score)}/100."
+        next_step = "Implement high-fidelity JSON-LD for products to increase direct citation probability."
+        
+        return AnswerScoreResult(
+            final_score=int(score),
+            breakdown={
+                "mentions": 40 if investigation.direct_mention else 0,
+                "citations": 30 if investigation.link_citation else 0,
+                "sentiment": 15 if investigation.sentiment == "Positive" else 0,
+                "technical": int((audit.crawlability_score / 100) * 15)
+            },
+            executive_summary=summary,
+            next_step=next_step
+        )

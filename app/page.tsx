@@ -13,8 +13,36 @@ export default async function Page() {
   const allPosts = getSortedPostsData();
   const latestPost = allPosts.find(p => p.category === "newsroom") || allPosts[0];
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://answerscore.io/#organization",
+        "name": "AnswerScore.io",
+        "url": "https://answerscore.io",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://answerscore.io/icon-dark-32x32.png"
+        },
+        "description": "AI Citation & Visibility Tracking Platform"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://answerscore.io/#website",
+        "url": "https://answerscore.io",
+        "name": "AnswerScore.io",
+        "publisher": { "@id": "https://answerscore.io/#organization" }
+      }
+    ]
+  };
+
   return (
     <main className="min-h-screen bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Navigation - Server Side */}
       <nav className="sticky top-0 z-50 glass-strong border-b border-border/50">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">

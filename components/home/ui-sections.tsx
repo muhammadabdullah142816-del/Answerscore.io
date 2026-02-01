@@ -353,14 +353,30 @@ export function ResultsDashboard({ result, brandName }: { result: typeof mockAud
                             <Zap className="h-5 w-5 text-primary" />
                             Optimization Roadmap
                         </h3>
-                        <ul className="space-y-4">
+                        <motion.ul
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true }}
+                            variants={{
+                                visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
+                                hidden: { opacity: 0 }
+                            }}
+                            className="space-y-4"
+                        >
                             {result.recommendations.map((r, i) => (
-                                <li key={i} className="flex gap-3 text-sm md:text-base">
+                                <motion.li
+                                    key={i}
+                                    variants={{
+                                        visible: { opacity: 1, x: 0 },
+                                        hidden: { opacity: 0, x: -20 }
+                                    }}
+                                    className="flex gap-3 text-sm md:text-base"
+                                >
                                     <Check className="text-success h-5 w-5 shrink-0" />
                                     {r}
-                                </li>
+                                </motion.li>
                             ))}
-                        </ul>
+                        </motion.ul>
                     </div>
                 </div>
 

@@ -12,6 +12,9 @@ export const metadata = {
         description: "Calculate how much organic revenue your brand is losing to AI-powered answers from ChatGPT, Gemini, and Perplexity.",
         type: "website",
     },
+    alternates: {
+        canonical: "/tools/traffic-estimator",
+    },
 };
 
 export default function TrafficEstimatorPage() {

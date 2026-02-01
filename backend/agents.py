@@ -3,7 +3,7 @@ import os
 import asyncio
 import re
 from typing import Optional
-from .schemas import BrandIdentity, SearchInvestigation, TechnicalAudit, AnswerScoreResult
+from schemas import BrandIdentity, SearchInvestigation, TechnicalAudit, AnswerScoreResult
 import openai
 import httpx
 from bs4 import BeautifulSoup
@@ -208,3 +208,54 @@ Provide a 2-sentence 'Executive Summary' explaining why the user got this score 
             executive_summary=summary,
             next_step=next_step
         )
+
+# --- Agent 5: The Content Architect ---
+class BlogGeneratorAgent(BaseAgent):
+    SYSTEM_PROMPT = """You are the AnswerScore Content Architect. Your goal is to generate high-fidelity, GEO-optimized MDX blog posts.
+The content must be technical, data-dense, and formatted for Next.js MDX.
+Use custom components: <ExecutiveSummary>, <GEOTable>, <CitationList>, <EntityCloud>.
+
+Output Format (MDX):
+---
+title: "[Catchy, technical title]"
+date: "YYYY-MM-DD"
+author: "AnswerScore GEO Content Architect"
+excerpt: "[1-2 sentence compelling summary]"
+cover: "/blog_covers/[random_id].png"
+entities: ["Entity 1", "Entity 2", ...]
+category: "[category]"
+---
+
+[Content with headings, lists, and custom components]
+
+Constraint: Output ONLY the MDX content. No markers like ```mdx. Just the raw file content."""
+
+    async def run(self, category: str, topic_suggestion: Optional[str] = None) -> str:
+        if self.mock_mode:
+            # High-fidelity mock for demonstration
+            return f"""---
+title: "The Rise of Agentic GEO: How AI Search is Changing in 2026"
+date: "2026-01-30"
+author: "AnswerScore GEO Content Architect"
+excerpt: "A deep dive into why agentic workflows are the new frontier for search visibility."
+cover: "/daily_revolution_cover_jan_29.png"
+entities: ["Agentic SEO", "RAG Optimization", "Semantic Memory"]
+category: "{category}"
+---
+
+<ExecutiveSummary>
+As of early 2026, the transition from indexing to execution is complete. Brands are no longer 'found'—they are 'utilized' by autonomous agents.
+</ExecutiveSummary>
+
+## Technical Mechanics of Agentic Retrieval
+Agentic workflows utilize multi-step retrieval patterns that go beyond simple vector search...
+"""
+
+        user_prompt = f"Category: {category}. Prompt/Topic: {topic_suggestion or 'Latest AI search trends and AnswerScore value'}"
+        content = await self.chat(self.SYSTEM_PROMPT, user_prompt)
+        
+        if content == "AGENT_AUTH_ERROR" or content is None:
+            # Return basic structure to avoid crash
+            return f"---\ntitle: \"AI Visibility Report: Manual Update Required\"\ndate: \"2026-01-30\"\nauthor: \"AnswerScore Team\"\ncategory: \"{category}\"\nexcerpt: \"System alert: The AI content architect encountered a connection issue.\"\n---\n\n## Generation Status: Pending\n\n**Note to Administrator:** The content generation agent was unable to connect to the LLM core. Please verify the `OPENAI_API_KEY` in your environment or ensure `MOCK_MODE=true` is enabled for local testing."
+            
+        return content

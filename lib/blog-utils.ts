@@ -41,11 +41,17 @@ export function getSortedPostsData() {
                 // Determine category from directory name
                 const category = dir.split("/").pop();
 
+                // Ensure date is a string (gray-matter might parse it if unquoted)
+                const date = matterResult.data.date instanceof Date
+                    ? matterResult.data.date.toISOString().split('T')[0]
+                    : String(matterResult.data.date || "");
+
                 return {
                     slug,
                     category, // Added category field
                     cover: matterResult.data.cover || null,
-                    ...(matterResult.data as Omit<PostMetadata, "slug" | "category" | "cover">),
+                    ...(matterResult.data as any),
+                    date,
                 };
             });
     });
@@ -75,11 +81,17 @@ export function getPostData(slug: string) {
 
     const matterResult = matter(fileContents);
 
+    // Ensure date is a string
+    const date = matterResult.data.date instanceof Date
+        ? matterResult.data.date.toISOString().split('T')[0]
+        : String(matterResult.data.date || "");
+
     return {
         slug,
         category,
         content: matterResult.content,
         cover: matterResult.data.cover || null,
-        ...(matterResult.data as Omit<PostMetadata, "slug" | "category" | "cover">),
+        ...(matterResult.data as any),
+        date,
     };
 }

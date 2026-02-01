@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { getPostData, getSortedPostsData } from "@/lib/blog-utils";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { ExecutiveSummary, GEOTable, CitationList, EntityCloud } from "@/components/blog/geo-components";
+import { ExecutiveSummary, GEOTable, CitationList, EntityCloud, SchemaBlock } from "@/components/blog/geo-components";
 import { Badge } from "@/components/ui/badge";
 import { AdSlot } from "@/components/home/ui-sections";
 import { Sparkles, Calendar, User, ArrowLeft } from "lucide-react";
@@ -11,6 +11,8 @@ const components = {
     ExecutiveSummary,
     GEOTable,
     CitationList,
+    EntityCloud, // Added
+    SchemaBlock, // Added
     Citations: CitationList, // Legacy support if needed
 };
 
@@ -28,6 +30,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             publishedTime: postData.date,
             authors: [postData.author],
         },
+        alternates: {
+            canonical: `/blog/${slug}`,
+        },
     };
 }
 
@@ -41,6 +46,10 @@ export async function generateStaticParams() {
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     const postData = getPostData(slug);
+    const normalizedEntities = (postData.entities || []).map((e: any) =>
+        typeof e === 'string' ? { name: e } : e
+    );
+    const entityStrings = normalizedEntities.map((e: any) => e.name);
 
     const jsonLd = {
         "@context": "https://schema.org",
@@ -71,11 +80,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 "sameAs": "https://en.wikipedia.org/wiki/Search_engine_optimization"
             }
         ],
-        "mentions": postData.entities?.map((entity: string) => ({
+        "mentions": normalizedEntities.map((entity: any) => ({
             "@type": "Thing",
-            "name": entity
+            "name": entity.name,
+            "sameAs": entity.sameAs
         })),
-        "keywords": postData.entities?.join(", "),
+        "keywords": entityStrings.join(", "),
     };
 
     return (
@@ -113,7 +123,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                             <div className="space-y-4">
                                 <p className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Entity Authority</p>
                                 <div className="text-xl font-bold italic border-b border-border pb-4">
-                                    {postData.author}
+                                    {postData.author || "AnswerScore Team"}
                                 </div>
                             </div>
                             <div className="pt-8">
@@ -151,7 +161,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                                 {postData.title}
                             </h1>
                             <div className="h-2 w-24 bg-primary mb-12" />
-                            <EntityCloud entities={postData.entities || []} />
+                            <EntityCloud entities={entityStrings} />
                         </header>
 
                         <div className="prose prose-invert prose-primary max-w-none prose-headings:uppercase prose-headings:tracking-tighter prose-headings:font-black prose-p:text-lg prose-p:leading-relaxed prose-strong:text-primary prose-strong:underline underline-offset-4">
@@ -168,11 +178,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         <div className="mt-24 p-8 border-t border-border/50 bg-muted/20 rounded-3xl">
                             <div className="flex items-center gap-6">
                                 <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-2xl">
-                                    {postData.author[0]}
+                                    {(postData.author || "A")[0]}
                                 </div>
                                 <div>
                                     <div className="text-sm font-black uppercase tracking-widest text-primary mb-1">Written By</div>
-                                    <div className="text-2xl font-bold">{postData.author}</div>
+                                    <div className="text-2xl font-bold">{postData.author || "AnswerScore Team"}</div>
                                     <p className="text-muted-foreground mt-2 max-w-xl">
                                         Specializing in Generative Engine Optimization (GEO) and AI Discoverability.
                                         Dedicated to helping brands maintain authority in the age of machine-retrieved answers.

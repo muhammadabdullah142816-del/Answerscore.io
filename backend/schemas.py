@@ -40,3 +40,14 @@ class AuditResponse(BaseModel):
     investigation: SearchInvestigation
     technical: TechnicalAudit
     score: AnswerScoreResult
+# --- Blog Generation Schemas ---
+class BlogGenerationRequest(BaseModel):
+    category: str = Field(..., description="Target category: blog, newsroom, hallucinations, geo-playbook, or visibility-index")
+    topic_suggestion: Optional[str] = Field(None, description="Optional topic or prompt for the AI")
+
+class BlogGenerationResponse(BaseModel):
+    message: str
+    slug: str
+    filepath: str
+    title: str
+    category: str

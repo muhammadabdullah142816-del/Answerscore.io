@@ -1,15 +1,40 @@
-"use client";
-
 import { SignatureGenerator } from "@/components/tools/signature-generator";
 import { ThemeSettings } from "@/components/ui/theme-settings";
 import { AdSlot } from "@/components/home/ui-sections";
 import { Sparkles, ArrowLeft, TrendingDown, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "AI Readiness Tools - AnswerScore.io",
+    description: "Technical entity generators and AI visibility tools to optimize your brand for machine-readable discovery.",
+    alternates: {
+        canonical: "/tools",
+    },
+};
 
 export default function ToolsPage() {
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "AnswerScore AI Tools",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "description": "Suite of AI visibility tools including Traffic Estimator, Asset Generator, and Readiness Analyzer.",
+        "url": "https://answerscore.io/tools"
+    };
+
     return (
         <main className="min-h-screen bg-background">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
             {/* Navigation */}
             <nav className="sticky top-0 z-50 glass-strong border-b border-border/50">
                 <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">

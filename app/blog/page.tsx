@@ -39,7 +39,16 @@ export default function BlogIndex() {
                 "name": "AnswerScore Newsroom - AI Visibility Intelligence",
                 "isPartOf": { "@id": "https://answerscore.io/#website" },
                 "description": "Daily automated reports on AI search visibility, hallucination alerts, and GEO strategies.",
-                "breadcrumb": { "@id": "https://answerscore.io/blog/#breadcrumb" }
+                "breadcrumb": { "@id": "https://answerscore.io/blog/#breadcrumb" },
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "itemListElement": allPosts.slice(0, 5).map((post, index) => ({
+                        "@type": "ListItem",
+                        "position": index + 1,
+                        "url": `https://answerscore.io/blog/${post.slug}`,
+                        "name": post.title
+                    }))
+                }
             },
             {
                 "@type": "BreadcrumbList",

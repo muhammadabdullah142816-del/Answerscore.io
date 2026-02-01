@@ -11,10 +11,14 @@ const firaCode = Fira_Code({ subsets: ["latin"], weight: ["400", "500", "600", "
 const firaSans = Fira_Sans({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://answerscore.io'),
   title: 'AnswerScore.io - Are You Invisible to AI?',
   description: 'Discover your brand visibility across AI engines like ChatGPT, Gemini, Perplexity, and Claude. Audit your GEO Score and get actionable insights to improve your AI presence.',
   generator: 'v0.app',
   keywords: ['AI visibility', 'GEO Score', 'ChatGPT', 'Gemini', 'Perplexity', 'Claude', 'brand audit', 'AI citations'],
+  alternates: {
+    canonical: '/',
+  },
   icons: {
     icon: [
       {
@@ -37,6 +41,7 @@ export const metadata: Metadata = {
     description: 'Discover your brand visibility across ChatGPT, Gemini, and Claude. Audit your GEO Score today.',
     type: 'website',
     url: 'https://answerscore.io',
+    siteName: 'AnswerScore.io',
   },
 };
 

@@ -1,31 +1,48 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { signIn } from "next-auth/react"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { Loader2, ShieldCheck, AlertCircle } from "lucide-react"
 import { GoogleIcon, GitHubIcon, DiscordIcon } from "./auth-icons"
+import { useSearchParams } from "next/navigation"
+import Link from "next/link"
 
 export function SignInDialog() {
     const [isOpen, setIsOpen] = useState(false)
     const [isLoading, setIsLoading] = useState<string | null>(null)
     const [error, setError] = useState<string | null>(null)
+    const searchParams = useSearchParams()
 
-    const handleSignIn = async (provider: string) => {
+    // Auto-open if redirected from sign up
+    useEffect(() => {
+        if (searchParams?.get("auth") === "signin") {
+            setIsOpen(true)
+        }
+    }, [searchParams])
+
+    const handleSignIn = async (provider: string, data?: any) => {
         setIsLoading(provider)
         setError(null)
         try {
-            await signIn(provider, { callbackUrl: "/" })
+            const result = await signIn(provider, {
+                ...data,
+                callbackUrl: "/",
+                redirect: false
+            }) as any
+
+            if (result?.error) {
+                setError("Invalid email or password.")
+            } else {
+                setIsOpen(false)
+            }
         } catch (error) {
             console.error("Sign in error:", error)
             setError("Something went wrong. Please try again.")
         } finally {
-            // Note: We don't reset loading immediately if successful because of redirect,
-            // but if it fails (or we're in a specific mode), we might want to.
-            // For now, let's reset it after a delay if redirect doesn't happen quickly
-            // or if we catch an error.
-            setTimeout(() => setIsLoading(null), 3000)
+            setIsLoading(null)
         }
     }
 
@@ -57,62 +74,97 @@ export function SignInDialog() {
                 )}
 
                 <div className="flex flex-col gap-3 mt-4">
-                    {/* Google Sign In */}
-                    <Button
-                        variant="outline"
-                        className="w-full h-12 text-base font-medium relative overflow-hidden group hover:bg-white/5 border-white/10 transition-all duration-300"
-                        onClick={() => handleSignIn("google")}
-                        disabled={isAnyLoading}
+                    {/* Credentials Form */}
+                    <form
+                        onSubmit={async (e) => {
+                            e.preventDefault()
+                            const target = e.target as typeof e.target & {
+                                email: { value: string }
+                                password: { value: string }
+                            }
+                            handleSignIn("credentials", {
+                                email: target.email.value,
+                                password: target.password.value
+                            })
+                        }}
+                        className="space-y-3 mb-2"
                     >
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-                        {isProviderLoading("google") ? (
-                            <Loader2 className="w-5 h-5 animate-spin" />
-                        ) : (
-                            <>
-                                <GoogleIcon className="w-5 h-5 mr-3" />
-                                Continue with Google
-                            </>
-                        )}
-                    </Button>
+                        <Input
+                            name="email"
+                            type="email"
+                            placeholder="Email address"
+                            required
+                            className="bg-white/5 border-white/10 h-11"
+                        />
+                        <Input
+                            name="password"
+                            type="password"
+                            placeholder="Password"
+                            required
+                            className="bg-white/5 border-white/10 h-11"
+                        />
+                        <Button
+                            type="submit"
+                            className="w-full h-11 font-bold"
+                            disabled={isAnyLoading}
+                        >
+                            {isProviderLoading("credentials") ? (
+                                <Loader2 className="w-5 h-5 animate-spin" />
+                            ) : (
+                                "Sign In"
+                            )}
+                        </Button>
+                    </form>
 
-                    {/* GitHub Sign In */}
-                    <Button
-                        variant="outline"
-                        className="w-full h-12 text-base font-medium relative overflow-hidden group hover:bg-white/5 border-white/10 transition-all duration-300"
-                        onClick={() => handleSignIn("github")}
-                        disabled={isAnyLoading}
-                    >
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-                        {isProviderLoading("github") ? (
-                            <Loader2 className="w-5 h-5 animate-spin" />
-                        ) : (
-                            <>
-                                <GitHubIcon className="w-5 h-5 mr-3" />
-                                Continue with GitHub
-                            </>
-                        )}
-                    </Button>
+                    <div className="relative my-2">
+                        <div className="absolute inset-0 flex items-center">
+                            <span className="w-full border-t border-white/5" />
+                        </div>
+                        <div className="relative flex justify-center text-[10px] uppercase tracking-widest text-muted-foreground/50">
+                            <span className="bg-[#0a0a0a] px-2">Or continue with</span>
+                        </div>
+                    </div>
 
-                    {/* Discord Sign In */}
-                    <Button
-                        variant="outline"
-                        className="w-full h-12 text-base font-medium relative overflow-hidden group hover:bg-white/5 border-white/10 transition-all duration-300"
-                        onClick={() => handleSignIn("discord")}
-                        disabled={isAnyLoading}
-                    >
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-                        {isProviderLoading("discord") ? (
-                            <Loader2 className="w-5 h-5 animate-spin" />
-                        ) : (
-                            <>
-                                <DiscordIcon className="w-5 h-5 mr-3" />
-                                Continue with Discord
-                            </>
-                        )}
-                    </Button>
+                    <div className="grid grid-cols-3 gap-2">
+                        {/* Google Sign In */}
+                        <Button
+                            variant="outline"
+                            className="h-12 border-white/10 hover:bg-white/5"
+                            onClick={() => handleSignIn("google")}
+                            disabled={isAnyLoading}
+                        >
+                            <GoogleIcon className="w-5 h-5" />
+                        </Button>
+
+                        {/* GitHub Sign In */}
+                        <Button
+                            variant="outline"
+                            className="h-12 border-white/10 hover:bg-white/5"
+                            onClick={() => handleSignIn("github")}
+                            disabled={isAnyLoading}
+                        >
+                            <GitHubIcon className="w-5 h-5" />
+                        </Button>
+
+                        {/* Discord Sign In */}
+                        <Button
+                            variant="outline"
+                            className="h-12 border-white/10 hover:bg-white/5"
+                            onClick={() => handleSignIn("discord")}
+                            disabled={isAnyLoading}
+                        >
+                            <DiscordIcon className="w-5 h-5" />
+                        </Button>
+                    </div>
                 </div>
 
                 <div className="mt-6 flex flex-col items-center gap-3">
+                    <p className="text-sm text-muted-foreground/60">
+                        Don't have an account?{" "}
+                        <Link href="/signup" className="text-primary font-bold hover:underline" onClick={() => setIsOpen(false)}>
+                            Sign Up
+                        </Link>
+                    </p>
                     <div className="flex items-center gap-1.5 text-xs text-muted-foreground/60">
                         <ShieldCheck className="w-3.5 h-3.5" />
                         <span>Secure authentication powered by NextAuth.js</span>

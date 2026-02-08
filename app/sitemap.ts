@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/boost-visibility',
         '/tools',
         '/tools/traffic-estimator',
+        '/tools/rewriter',
         '/tools/schema-generator',
         '/about',
         '/privacy',
@@ -24,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: `${baseUrl}${route}`,
         lastModified: new Date(),
         changeFrequency: 'daily' as const,
-        priority: route === '' ? 1.0 : 0.8,
+        priority: route === '' ? 1.0 : route.startsWith('/tools') ? 0.9 : 0.8,
     }));
 
     // Blog posts

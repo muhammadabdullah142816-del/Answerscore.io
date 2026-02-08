@@ -40,6 +40,7 @@ class AuditResponse(BaseModel):
     investigation: SearchInvestigation
     technical: TechnicalAudit
     score: AnswerScoreResult
+
 # --- Blog Generation Schemas ---
 class BlogGenerationRequest(BaseModel):
     category: str = Field(..., description="Target category: blog, newsroom, hallucinations, geo-playbook, or visibility-index")
@@ -51,3 +52,65 @@ class BlogGenerationResponse(BaseModel):
     filepath: str
     title: str
     category: str
+
+# --- Traffic Estimator Schemas ---
+class TrafficEstimateRequest(BaseModel):
+    brand_name: str
+    monthly_traffic: int = Field(gt=0, description="Current monthly traffic")
+    avg_revenue_per_visit: float = Field(gt=0, description="Average revenue per visit in USD")
+    industry: str = Field(default="technology", description="Industry vertical")
+    current_geo_score: Optional[int] = Field(None, ge=0, le=100, description="Current GEO score if available")
+
+class TrafficEstimateResponse(BaseModel):
+    brand_name: str
+    current_monthly_traffic: int
+    estimated_ai_leakage_percent: float
+    estimated_traffic_loss: int
+    revenue_at_risk: float
+    annual_revenue_impact: float
+    citation_opportunity_score: int
+    recommendations: List[str]
+    industry_benchmark: dict
+
+# --- Comparison Engine Schemas ---
+class ComparisonRequest(BaseModel):
+    competitor_slug: str = Field(..., description="Competitor slug (e.g., 'profound', 'otterly')")
+
+class ComparisonFeature(BaseModel):
+    name: str
+    answerscore: str | bool
+    competitor: str | bool
+    advantage: str
+
+class ComparisonResponse(BaseModel):
+    competitor_name: str
+    slug: str
+    narrative: str
+    shortcomings: str
+    features: List[ComparisonFeature]
+    pricing_comparison: dict
+    verdict: str
+    seo_title: str
+    seo_description: str
+
+# --- Linguistic Rewriter Schemas ---
+class RewriteRequest(BaseModel):
+    original_text: str = Field(..., min_length=10, description="Text to rewrite")
+    target_tone: str = Field(default="technical", description="Target tone: technical, authoritative, data-driven")
+    preserve_length: bool = Field(default=False, description="Try to preserve original length")
+
+class RewriteSuggestion(BaseModel):
+    original: str
+    rewritten: str
+    reason: str
+    confidence: float
+    fact_density_improvement: float
+
+class RewriteResponse(BaseModel):
+    original_text: str
+    rewritten_text: str
+    suggestions: List[RewriteSuggestion]
+    fact_density_before: float
+    fact_density_after: float
+    citation_worthiness_score: int
+

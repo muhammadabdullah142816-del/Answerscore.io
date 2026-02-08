@@ -1,6 +1,7 @@
 import React from "react";
 import { TrafficCalculator } from "@/components/tools/traffic-calculator";
 import { SchemaBlock, ExecutiveSummary } from "@/components/blog/geo-components";
+import { FAQSchema, BreadcrumbSchema, HowToSchema } from "@/components/seo/advanced-schemas";
 import { Sparkles, Terminal, ShieldAlert, BarChart3, ArrowDown } from "lucide-react";
 import Link from "next/link";
 
@@ -33,6 +34,55 @@ export default function TrafficEstimatorPage() {
                     },
                     "description": "Calculates the commercial impact and revenue at risk due to AI search engine summarization without brand citations."
                 }}
+            />
+
+            <BreadcrumbSchema items={[
+                { name: "Home", url: "https://answerscore.io" },
+                { name: "Tools", url: "https://answerscore.io/tools" },
+                { name: "Traffic Estimator", url: "https://answerscore.io/tools/traffic-estimator" }
+            ]} />
+
+            <FAQSchema faqs={[
+                {
+                    question: "What is AI traffic leakage?",
+                    answer: "AI traffic leakage occurs when AI search engines like ChatGPT, Perplexity, and Gemini provide direct answers to user queries without requiring users to click through to your website. This can result in 40-70% reduction in organic traffic for brands not optimized for AI visibility."
+                },
+                {
+                    question: "How is revenue-at-risk calculated?",
+                    answer: "Revenue-at-risk is calculated by multiplying your estimated traffic loss (based on industry-specific AI leakage rates) by your average revenue per visit. The calculator factors in your current GEO score, industry vertical, and citation probability to provide accurate projections."
+                },
+                {
+                    question: "What is a good citation opportunity score?",
+                    answer: "A citation opportunity score above 70 indicates strong potential for AI visibility improvement. Scores below 50 suggest significant optimization is needed. The score is based on your current GEO performance, content structure, and semantic density."
+                },
+                {
+                    question: "How can I reduce AI traffic leakage?",
+                    answer: "To reduce AI traffic leakage: 1) Optimize content for semantic density with specific facts and data, 2) Implement proper JSON-LD schema markup, 3) Build authoritative citations and backlinks, 4) Use entity-based content structure, and 5) Monitor your GEO score regularly."
+                }
+            ]} />
+
+            <HowToSchema
+                name="How to Calculate Your AI Traffic Loss"
+                description="Step-by-step guide to estimating revenue at risk from AI search engines"
+                totalTime="PT5M"
+                steps={[
+                    {
+                        name: "Enter Your Brand Information",
+                        text: "Input your brand name and select your industry vertical from the dropdown menu. This helps calibrate the AI leakage rate specific to your market."
+                    },
+                    {
+                        name: "Add Traffic Metrics",
+                        text: "Enter your current monthly organic traffic and average revenue per visit. You can find these metrics in Google Analytics or your analytics platform."
+                    },
+                    {
+                        name: "Calculate Impact",
+                        text: "Click 'Calculate Revenue Impact' to see your estimated traffic loss, revenue at risk, and annual impact projections based on current AI search trends."
+                    },
+                    {
+                        name: "Review Recommendations",
+                        text: "Analyze the personalized recovery roadmap to understand specific actions you can take to improve your AI visibility and reduce traffic leakage."
+                    }
+                ]}
             />
 
             {/* Navigation */}

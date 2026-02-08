@@ -32,5 +32,16 @@ build_report*.txt
 build_log.txt
 build_error*.txt
 checklist_output.txt
+
+# Python
 .venv
 backend/__pycache__/
+*.pyc
+
+# Database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite-journal
+dev.db
+dev.db-journal

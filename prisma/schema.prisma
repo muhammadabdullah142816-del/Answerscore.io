@@ -43,6 +43,8 @@ model User {
   password      String?
   accounts      Account[]
   sessions      Session[]
+  audits        AuditHistory[]
+  trafficEstimates TrafficEstimate[]
 }
 
 model VerificationToken {
@@ -52,3 +54,70 @@ model VerificationToken {
 
   @@unique([identifier, token])
 }
+
+// New Models for Enhanced Features
+
+model AuditHistory {
+  id              String   @id @default(cuid())
+  userId          String?
+  brandName       String
+  url             String?
+  geoScore        Int
+  citationData    String   // JSON string
+  recommendations String   // JSON string
+  createdAt       DateTime @default(now())
+  
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model TrafficEstimate {
+  id                String   @id @default(cuid())
+  userId            String?
+  brandName         String
+  currentTraffic    Int
+  estimatedLoss     Int
+  revenueAtRisk     Float
+  citationScore     Int
+  recommendations   String   // JSON string
+  createdAt         DateTime @default(now())
+  
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model Comparison {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  competitorName  String
+  narrative       String
+  featureMatrix   String   // JSON string
+  verdict         String
+  published       Boolean  @default(true)
+  views           Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@index([slug])
+  @@index([published])
+}
+
+model Analytics {
+  id          String   @id @default(cuid())
+  eventType   String   // 'page_view', 'audit_run', 'tool_use', 'ad_impression', 'ad_click'
+  eventData   String   // JSON string
+  userId      String?
+  sessionId   String?
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+  
+  @@index([eventType])
+  @@index([createdAt])
+  @@index([userId])
+}
+

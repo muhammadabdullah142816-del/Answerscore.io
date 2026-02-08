@@ -416,6 +416,8 @@ export function ResultsDashboard({ result, brandName }: { result: typeof mockAud
     );
 }
 
+import { AdManager } from "@/components/ads/ad-manager";
+
 export function AdSlot({ type, className = "" }: { type: 'leaderboard' | 'sidebar' | 'in-feed' | 'sticky'; className?: string }) {
     const heights = {
         leaderboard: "h-[90px] md:h-[120px]",
@@ -425,19 +427,12 @@ export function AdSlot({ type, className = "" }: { type: 'leaderboard' | 'sideba
     };
 
     return (
-        <div className={`w-full ${heights[type]} bg-muted/20 border border-dashed border-border/50 rounded-2xl flex flex-col items-center justify-center text-[10px] uppercase font-bold text-muted-foreground/30 relative overflow-hidden group ${className}`}>
-            <div className="absolute top-2 right-4 flex items-center gap-1 opacity-50">
-                <div className="w-1.5 h-1.5 rounded-full bg-primary/20" />
-                Managed by Google Ads
-            </div>
-            <div className="p-4 text-center">
-                <div className="mb-1">AD SLOT</div>
-                <div className="text-[8px] opacity-40">{type.toUpperCase()} PLACEMENT</div>
-            </div>
-            <div className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-transparent via-primary/5 to-transparent group-hover:via-primary/20 transition-all duration-700" />
+        <div className={`w-full ${heights[type]} ${className}`}>
+            <AdManager slotId={`as-slot-${type}`} type={type} />
         </div>
     );
 }
+
 
 
 export function ToolsShowcase() {

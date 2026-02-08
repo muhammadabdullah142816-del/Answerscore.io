@@ -11,15 +11,29 @@ elif os.path.exists(".env"):
 import asyncio
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from schemas import AuditRequest, AuditResponse, BlogGenerationRequest, BlogGenerationResponse
+from schemas import (
+    AuditRequest, AuditResponse, 
+    BlogGenerationRequest, BlogGenerationResponse,
+    TrafficEstimateRequest, TrafficEstimateResponse,
+    ComparisonRequest, ComparisonResponse,
+    RewriteRequest, RewriteResponse
+)
 from agents import ResearcherAgent, InvestigatorAgent, AuditorAgent, JudgeAgent, BlogGeneratorAgent
+from traffic_estimator import TrafficEstimatorAgent, TrafficEstimateInput
+from comparison_engine import ComparisonEngineAgent
+from linguistic_rewriter import LinguisticRewriterAgent, RewriteInput
+from analytics_engine import AnalyticsEngine
 
-app = FastAPI(title="AnswerScore AI Citation Audit API")
+app = FastAPI(
+    title="AnswerScore AI Citation Audit API",
+    description="Comprehensive AI visibility and GEO optimization platform",
+    version="2.0.0"
+)
 
 # Enable CORS for frontend integration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:3001"],
+    allow_origins=["http://localhost:3000", "http://localhost:3001", "http://localhost:3002"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -35,6 +49,37 @@ investigator = InvestigatorAgent(mock_mode=MOCK_MODE)
 auditor = AuditorAgent(mock_mode=MOCK_MODE)
 judge = JudgeAgent(mock_mode=MOCK_MODE)
 blog_generator = BlogGeneratorAgent(mock_mode=MOCK_MODE)
+traffic_estimator = TrafficEstimatorAgent(mock_mode=MOCK_MODE)
+comparison_engine = ComparisonEngineAgent(mock_mode=MOCK_MODE)
+linguistic_rewriter = LinguisticRewriterAgent(mock_mode=MOCK_MODE)
+analytics_engine = AnalyticsEngine()
+
+@app.get("/")
+async def root():
+    return {
+        "message": "AnswerScore API v2.0",
+        "status": "operational",
+        "mock_mode": MOCK_MODE,
+        "endpoints": [
+            "/api/v1/audit",
+            "/api/v1/blogs/generate",
+            "/api/v1/traffic-estimate",
+            "/api/v1/comparison/{slug}",
+            "/api/v1/rewrite",
+            "/api/v1/analytics/dashboard"
+        ]
+    }
+
+@app.get("/api/v1/analytics/dashboard")
+async def get_dashboard():
+    """
+    Get aggregate analytics for the user dashboard
+    """
+    try:
+        stats = await analytics_engine.get_dashboard_stats()
+        return stats
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 @app.post("/api/v1/audit", response_model=AuditResponse)
 async def run_audit(request: AuditRequest):
@@ -111,6 +156,78 @@ async def generate_blog(request: BlogGenerationRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Generation failed: {str(e)}")
 
+@app.post("/api/v1/traffic-estimate", response_model=TrafficEstimateResponse)
+async def estimate_traffic(request: TrafficEstimateRequest):
+    """
+    Estimate traffic and revenue loss from AI search engines
+    """
+    try:
+        input_data = TrafficEstimateInput(
+            brand_name=request.brand_name,
+            monthly_traffic=request.monthly_traffic,
+            avg_revenue_per_visit=request.avg_revenue_per_visit,
+            industry=request.industry,
+            current_geo_score=request.current_geo_score
+        )
+        
+        result = traffic_estimator.estimate(input_data)
+        
+        return TrafficEstimateResponse(**result.model_dump())
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Traffic estimation failed: {str(e)}")
+
+@app.get("/api/v1/comparison/{slug}", response_model=ComparisonResponse)
+async def get_comparison(slug: str):
+    """
+    Get competitor comparison data
+    """
+    try:
+        # Load comparison data
+        import json
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        comparisons_file = os.path.join(base_dir, "data", "comparisons.json")
+        
+        with open(comparisons_file, "r") as f:
+            comparisons = json.load(f)
+        
+        if slug not in comparisons:
+            raise HTTPException(status_code=404, detail=f"Comparison for '{slug}' not found")
+        
+        comp_data = comparisons[slug]
+        
+        # Generate full comparison
+        result = comparison_engine.generate_comparison(
+            competitor_name=comp_data["name"],
+            competitor_features={f["name"]: f["them"] for f in comp_data.get("features", [])},
+            narrative=comp_data.get("narrative", ""),
+            shortcomings=comp_data.get("shortcomings", "")
+        )
+        
+        return ComparisonResponse(**result.model_dump())
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Comparison generation failed: {str(e)}")
+
+@app.post("/api/v1/rewrite", response_model=RewriteResponse)
+async def rewrite_content(request: RewriteRequest):
+    """
+    Rewrite marketing copy into citation-worthy hard facts
+    """
+    try:
+        input_data = RewriteInput(
+            original_text=request.original_text,
+            target_tone=request.target_tone,
+            preserve_length=request.preserve_length
+        )
+        
+        result = await linguistic_rewriter.rewrite(input_data)
+        
+        return RewriteResponse(**result.model_dump())
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Rewrite failed: {str(e)}")
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
+

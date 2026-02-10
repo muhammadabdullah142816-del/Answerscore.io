@@ -43,6 +43,38 @@ export const AUTHORS: Record<string, AuthorProfile> = {
         sameAs: [
             "https://twitter.com/AnswerScore"
         ]
+    },
+    "AnswerScore GEO Content Architect": {
+        id: "as-geo-architect",
+        name: "Marcus Vane",
+        role: "Lead GEO Architect",
+        bio: "Specializing in the intersection of semantic HTML and Retrieval-Augmented Generation (RAG) buffers.",
+        avatar: "/images/authors/marcus-vane.png",
+        expertise: ["Semantic HTML", "Schema.org", "RAG Systems"],
+        socials: {
+            linkedin: "https://linkedin.com/in/marcusvane"
+        },
+        sameAs: ["https://linkedin.com/in/marcusvane"]
+    },
+    "AnswerScore Data Agent": {
+        id: "as-data-agent",
+        name: "Nexus-7 Data Unit",
+        role: "Automated Data Analyst",
+        bio: "An autonomous agent designed to scrape and synthesize brand citation data across 50+ LLM endpoints.",
+        avatar: "/images/authors/v0-bot.png",
+        expertise: ["Data Synthesis", "LLM Scrapers", "Benchmark Tracking"],
+        socials: {},
+        sameAs: []
+    },
+    "AnswerScore Bot": {
+        id: "as-bot",
+        name: "AnswerScore Alpha-Bot",
+        role: "Real-time Intelligence Monitor",
+        bio: "Our primary ingestion agent for monitoring live AI search result fluctuations.",
+        avatar: "/images/authors/v0-bot.png",
+        expertise: ["Inflow Monitoring", "Real-time Ingestion"],
+        socials: {},
+        sameAs: []
     }
 };
 

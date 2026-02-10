@@ -2,7 +2,7 @@
     "version": 2,
     "rewrites": [
         {
-            "source": "/api/v1/audit",
+            "source": "/api/v1/(.*)",
             "destination": "/api/index.py"
         }
     ],

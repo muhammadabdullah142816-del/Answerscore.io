@@ -1,24 +1,30 @@
 "use client";
 
-import React, { useRef, useMemo } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Network, Globe, Database, Share2, ShieldCheck, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export function CitationWeb() {
+    const [nodes, setNodes] = useState<any[]>([]);
     const containerRef = useRef<HTMLDivElement>(null);
 
-    // Generate random nodes for the web
-    const nodes = useMemo(() => {
-        return Array.from({ length: 15 }).map((_, i) => ({
+    useEffect(() => {
+        const generatedNodes = Array.from({ length: 15 }).map((_, i) => ({
             id: i,
-            x: Math.random() * 80 + 10, // 10% to 90%
+            x: Math.random() * 80 + 10,
             y: Math.random() * 80 + 10,
             size: Math.random() * 4 + 2,
             duration: Math.random() * 3 + 2,
             delay: Math.random() * 2,
+            // Pre-calculate random values for lines connected from this node
+            lineData: Array.from({ length: 3 }).map(() => ({
+                duration: Math.random() * 5 + 5,
+                delay: Math.random() * 5
+            })),
             type: i === 0 ? "BRAND" : i < 5 ? "ENTITY" : "SOURCE"
         }));
+        setNodes(generatedNodes);
     }, []);
 
     return (
@@ -81,7 +87,7 @@ export function CitationWeb() {
                                 {nodes.map((node, i) => (
                                     nodes.slice(i + 1, i + 4).map((target, j) => (
                                         <motion.line
-                                            key={`${i}-${j}`}
+                                            key={`${node.id}-${target.id}`}
                                             x1={`${node.x}%`}
                                             y1={`${node.y}%`}
                                             x2={`${target.x}%`}
@@ -91,10 +97,10 @@ export function CitationWeb() {
                                             initial={{ pathLength: 0, opacity: 0 }}
                                             animate={{ pathLength: [0, 1, 0], opacity: [0, 0.2, 0] }}
                                             transition={{
-                                                duration: Math.random() * 5 + 5,
+                                                duration: node.lineData[j]?.duration || 5,
                                                 repeat: Infinity,
                                                 ease: "linear",
-                                                delay: Math.random() * 5
+                                                delay: node.lineData[j]?.delay || 0
                                             }}
                                         />
                                     ))
@@ -106,8 +112,8 @@ export function CitationWeb() {
                                 <motion.div
                                     key={node.id}
                                     className={`absolute rounded-full flex items-center justify-center ${node.type === "BRAND" ? "bg-primary w-12 h-12 z-20 shadow-[0_0_20px_rgba(var(--primary),0.5)]" :
-                                            node.type === "ENTITY" ? "bg-foreground w-4 h-4 z-10" :
-                                                "bg-muted-foreground/30 w-2 h-2 z-0"
+                                        node.type === "ENTITY" ? "bg-foreground w-4 h-4 z-10" :
+                                            "bg-muted-foreground/30 w-2 h-2 z-0"
                                         }`}
                                     style={{
                                         left: `${node.x}%`,

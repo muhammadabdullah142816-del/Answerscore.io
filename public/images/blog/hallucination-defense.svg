@@ -1,0 +1,13 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#0A0A0C"/>
+  <rect x="0" y="0" width="1200" height="630" fill="url(#dots)"/>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#FFFFFF" fill-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <path d="M100 315L300 115H900L1100 315L900 515H300L100 315Z" stroke="#FF4500" stroke-width="2" stroke-opacity="0.3"/>
+  <text x="600" y="325" fill="#FF4500" font-family="sans-serif" font-size="60" font-weight="900" text-anchor="middle" font-style="italic">HALLUCINATION_DEFENSE</text>
+  <rect x="400" y="150" width="400" height="330" stroke="#00FFFF" stroke-width="1" stroke-opacity="0.2"/>
+  <text x="120" y="580" fill="#FF4500" font-family="monospace" font-size="12" font-weight="900">FACT_ANCHOR_DEPLOYED</text>
+</svg>

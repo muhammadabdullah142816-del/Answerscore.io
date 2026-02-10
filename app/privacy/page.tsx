@@ -2,6 +2,8 @@ import { Sparkles, Shield, Cookie, Database, UserCheck } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
 
+import { BreadcrumbSchema } from "@/components/seo/advanced-schemas";
+
 export const metadata: Metadata = {
     title: "Privacy Policy | AnswerScore.io",
     description: "Learn how AnswerScore.io handles your data and protects your privacy while tracking AI visibility and GEO scores.",
@@ -15,6 +17,10 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
     return (
         <main className="min-h-screen bg-background">
+            <BreadcrumbSchema items={[
+                { name: "Home", url: "https://answerscore.io" },
+                { name: "Privacy", url: "https://answerscore.io/privacy" }
+            ]} />
             {/* Navigation */}
             <nav className="sticky top-0 z-50 glass-strong border-b border-border/50">
                 <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">

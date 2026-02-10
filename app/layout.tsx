@@ -5,6 +5,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { SessionProvider } from "@/components/providers/session-provider"
 import { ThemeProvider } from "@/components/providers/theme-provider"
 import { EyeProtectionProvider } from "@/components/providers/eye-protection-provider"
+import { StatusBar } from "@/components/layout/status-bar"
 import './globals.css'
 
 const firaCode = Fira_Code({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -144,6 +145,7 @@ export default function RootLayout({
           >
             <EyeProtectionProvider>
               {children}
+              <StatusBar />
               <Analytics />
             </EyeProtectionProvider>
           </ThemeProvider>

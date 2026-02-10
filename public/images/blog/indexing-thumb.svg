@@ -1,0 +1,8 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#0A0A0C"/>
+  <rect x="100" y="100" width="200" height="200" stroke="#FF4500" stroke-width="2"/>
+  <rect x="900" y="330" width="200" height="200" stroke="#00FFFF" stroke-width="2" stroke-opacity="0.3"/>
+  <path d="M300 200L900 430" stroke="#FF4500" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="10 5"/>
+  <text x="600" y="325" fill="#FF4500" font-family="sans-serif" font-size="60" font-weight="900" text-anchor="middle" font-style="italic">LATENT_INDEXING</text>
+  <text x="120" y="580" fill="#FF4500" font-family="monospace" font-size="12" font-weight="900">VECTOR_MAPPING_PROTOCOL</text>
+</svg>

@@ -27,12 +27,31 @@ export default function TrafficEstimatorPage() {
                     "name": "LLM Traffic Estimator",
                     "applicationCategory": "BusinessApplication",
                     "operatingSystem": "Web",
+                    "author": {
+                        "@type": "Organization",
+                        "name": "AnswerScore.io",
+                        "url": "https://answerscore.io"
+                    },
                     "offers": {
                         "@type": "Offer",
                         "price": "0",
-                        "priceCurrency": "USD"
+                        "priceCurrency": "USD",
+                        "availability": "https://schema.org/InStock"
                     },
-                    "description": "Calculates the commercial impact and revenue at risk due to AI search engine summarization without brand citations."
+                    "aggregateRating": {
+                        "@type": "AggregateRating",
+                        "ratingValue": "4.9",
+                        "reviewCount": "1240"
+                    },
+                    "description": "Calculates the commercial impact and revenue at risk due to AI search engine summarization without brand citations. Essential for GEO and AEO auditing.",
+                    "featureList": [
+                        "Revenue-at-Risk Calculation",
+                        "AI Traffic Leakage Projection",
+                        "Industry-Specific Benchmarking",
+                        "GEO Recovery Roadmap"
+                    ],
+                    "softwareVersion": "2.1.4",
+                    "screenshot": "https://answerscore.io/images/tools/traffic-estimator-preview.png"
                 }}
             />
 

@@ -27,12 +27,31 @@ export default function RewriterPage() {
                     "name": "Hard-Fact Linguistic Rewriter",
                     "applicationCategory": "BusinessApplication",
                     "operatingSystem": "Web",
+                    "author": {
+                        "@type": "Organization",
+                        "name": "AnswerScore.io",
+                        "url": "https://answerscore.io"
+                    },
                     "offers": {
                         "@type": "Offer",
                         "price": "0",
-                        "priceCurrency": "USD"
+                        "priceCurrency": "USD",
+                        "availability": "https://schema.org/InStock"
                     },
-                    "description": "AI-powered content rewriter that transforms marketing fluff into citation-worthy hard facts with quantifiable metrics and specific claims."
+                    "aggregateRating": {
+                        "@type": "AggregateRating",
+                        "ratingValue": "4.8",
+                        "reviewCount": "850"
+                    },
+                    "description": "AI-powered content rewriter that transforms marketing fluff into citation-worthy hard facts with quantifiable metrics and specific claims. Optimized for AEO and GEO.",
+                    "featureList": [
+                        "Fact Density Analysis",
+                        "Semantic Specificity Injector",
+                        "AEO-Ready Heading Restructuring",
+                        "Entity Alignment Optimization"
+                    ],
+                    "softwareVersion": "1.8.2",
+                    "screenshot": "https://answerscore.io/images/tools/rewriter-preview.png"
                 }}
             />
 

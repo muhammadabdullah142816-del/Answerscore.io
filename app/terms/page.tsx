@@ -2,6 +2,8 @@ import { Sparkles, Scale, AlertTriangle, CheckCircle2, Ban } from "lucide-react"
 import Link from "next/link";
 import { Metadata } from "next";
 
+import { BreadcrumbSchema } from "@/components/seo/advanced-schemas";
+
 export const metadata: Metadata = {
     title: "Terms of Service | AnswerScore.io",
     description: "Read the terms and conditions for using the AnswerScore.io AI visibility tracking and GEO optimization platform.",
@@ -15,6 +17,10 @@ export const metadata: Metadata = {
 export default function TermsPage() {
     return (
         <main className="min-h-screen bg-background">
+            <BreadcrumbSchema items={[
+                { name: "Home", url: "https://answerscore.io" },
+                { name: "Terms", url: "https://answerscore.io/terms" }
+            ]} />
             {/* Navigation */}
             <nav className="sticky top-0 z-50 glass-strong border-b border-border/50">
                 <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">

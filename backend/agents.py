@@ -259,3 +259,41 @@ Agentic workflows utilize multi-step retrieval patterns that go beyond simple ve
             return f"---\ntitle: \"AI Visibility Report: Manual Update Required\"\ndate: \"2026-01-30\"\nauthor: \"AnswerScore Team\"\ncategory: \"{category}\"\nexcerpt: \"System alert: The AI content architect encountered a connection issue.\"\n---\n\n## Generation Status: Pending\n\n**Note to Administrator:** The content generation agent was unable to connect to the LLM core. Please verify the `OPENAI_API_KEY` in your environment or ensure `MOCK_MODE=true` is enabled for local testing."
             
         return content
+# --- Agent 6: The Report Architect (GEO Playbook Engine) ---
+class ReportAgent(BaseAgent):
+    SYSTEM_PROMPT = """You are the Senior GEO Report Architect. Your task is to generate a 'Tactical GEO Playbook'.
+Synthesize data from the Brand Identity, Search Investigation, Technical Audit, and Final AnswerScore.
+Structure the report into:
+1. EXECUTIVE_SUMMARY_OVR (High-level status)
+2. ENTITY_GRAVITY_MAP (Detailed analysis of brand-entity linking)
+3. COMPETITIVE_GAP_MATRIX (How to overtake rivals)
+4. TECHNICAL_REMEDIATION_LOG (Code-level fixes)
+5. 90_DAY_ROADMAP (Priority actions)
+
+Output MUST be a structured high-authority report string (Technical Markdown format)."""
+
+    async def run(self, identity: BrandIdentity, investigation: SearchInvestigation, audit: TechnicalAudit, result: AnswerScoreResult) -> str:
+        if self.mock_mode:
+            return f"""# TACTICAL GEO PLAYBOOK: {identity.brand_name}
+## STATUS: {'CRITICAL' if result.final_score < 50 else 'ELEVATED' if result.final_score < 80 else 'DOMINANT'}
+
+### 1. MISSION_SUMMARY
+Your brand currently holds an AnswerScore of **{result.final_score}/100**. While ingestible, your entity-linking density in the {identity.category} sector is insufficient for tier-1 citation retrieval.
+
+### 2. ENTITY_GRAVITY_ANALYSIS
+- **Primary Entities**: {', '.join(identity.keywords)}
+- **Vector Match**: {investigation.confidence_score * 100}%
+- **Sentiment Alignment**: {investigation.sentiment}
+
+### 3. COMPETITIVE_REMEDIATION
+Current Market Rivals: {', '.join(investigation.competitors)}
+**GAP_DETECTED**: Competitors have 24% higher citation frequency for the entity "{identity.keywords[0] if identity.keywords else 'Core Service'}".
+
+### 4. 90_DAY_RECOVERY_ROADMAP
+- **Day 01-30**: Implement Technical Schema Fixes: {', '.join(audit.action_list)}
+- **Day 31-60**: Deploy 5x GEO-Optimized Case Studies targeting "{identity.keywords[1] if len(identity.keywords) > 1 else 'Target Entity'}"
+- **Day 61-90**: Secure 3x High-Authority Backlinks from machine-trusted sources.
+"""
+
+        user_content = f"Identity: {identity.model_dump_json()}\nInvestigation: {investigation.model_dump_json()}\nAudit: {audit.model_dump_json()}\nResult: {result.model_dump_json()}"
+        return await self.chat(self.SYSTEM_PROMPT, user_content)
